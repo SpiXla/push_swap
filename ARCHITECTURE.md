@@ -1,5 +1,7 @@
 # Push_swap Architecture
 
+<!-- This document defines the intended module responsibilities and data flow. -->
+
 ## Goal
 
 Organize `push_swap` as a small, layered C program: validate input, represent

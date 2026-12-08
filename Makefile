@@ -1,3 +1,4 @@
+# Builds push_swap and manages object, clean, and rebuild targets.
 NAME = push_swap
 
 CC = cc

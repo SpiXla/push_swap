@@ -1,3 +1,7 @@
+/*
+** Shared declarations for push_swap state, parsing, stacks, operations,
+** sorting strategies, and output reporting.
+*/
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 

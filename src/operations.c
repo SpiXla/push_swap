@@ -10,4 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+/*
+** Implements sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, and rrr.
+** Each primitive operation updates stacks and records itself in the log.
+*/
+
 

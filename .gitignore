@@ -1,0 +1,3 @@
+# Ignore generated object files and the push_swap executable.
+obj/
+push_swap
