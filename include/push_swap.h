@@ -86,6 +86,11 @@ void			stack_clear(t_stack *stack);
 t_node			*stack_at(t_stack *stack, size_t index);
 int				stack_is_sorted(const t_stack *stack);
 
+t_node			*_pop(t_stack *stack);
+t_node			*_peek(t_stack *stack);
+void			 _push(t_stack *stack, t_node *node);
+
+
 double			calculate_disorder(const t_stack *stack);
 
 int				operation_log_push(t_operation_log *log,
