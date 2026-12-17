@@ -6,6 +6,7 @@
 # define PUSH_SWAP_H
 
 # include <stddef.h>
+# include <stdlib.h>
 
 typedef enum e_strategy
 {
@@ -98,6 +99,17 @@ int				operation_log_push(t_operation_log *log,
 void			operation_log_clear(t_operation_log *log);
 int				execute_operation(t_push_swap *state,
 					t_operation operation);
+void			sa(t_push_swap *state);
+void			sb(t_push_swap *state);
+void			ss(t_push_swap *state);
+void			pa(t_push_swap *state);
+void			pb(t_push_swap *state);
+void			ra(t_push_swap *state);
+void			rb(t_push_swap *state);
+void			rr(t_push_swap *state);
+void			rra(t_push_swap *state);
+void			rrb(t_push_swap *state);
+void			rrr(t_push_swap *state);
 
 t_strategy		select_strategy(t_strategy requested, double disorder,
 					size_t size);

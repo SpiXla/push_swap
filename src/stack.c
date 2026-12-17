@@ -41,6 +41,8 @@ t_node  *_pop(t_stack *stack)
     if (stack->top)
         stack->top->prev = NULL;
     node->next = NULL;
+    node->prev = NULL;
+    stack->size--;
     return (node);
 }
 
@@ -55,6 +57,7 @@ void    _push(t_stack *stack, t_node *node)
 {
     if (!stack || !node)
         return;
+    node->prev = NULL;
     node->next = stack->top;
     if (stack->top)
         stack->top->prev = node;
@@ -82,7 +85,53 @@ int		stack_build(t_stack *stack, const int *values, size_t count)
     return (1);
 }
 
-void	stack_clear(t_stack *stack);
-t_node	*stack_at(t_stack *stack, size_t index);
-int		stack_is_sorted(const t_stack *stack);
+void	stack_clear(t_stack *stack)
+{
+    t_node	*current;
+    t_node	*next;
 
+    if (!stack)
+        return;
+    current = stack->top;
+    while (current)
+    {
+        next = current->next;
+        free(current);
+        current = next;
+    }
+    stack->top = NULL;
+    stack->size = 0;
+}
+
+t_node	*stack_at(t_stack *stack, size_t index)
+{
+    t_node	*current;
+    size_t	i;
+
+    if (!stack || index >= stack->size)
+        return (NULL);
+    current = stack->top;
+    i = 0;
+    while (current && i < index)
+    {
+        current = current->next;
+        i++;
+    }
+    return (current);
+}
+
+int		stack_is_sorted(const t_stack *stack)
+{
+    t_node	*current;
+
+    if (!stack || stack->size <= 1)
+        return (1);
+    current = stack->top;
+    while (current && current->next)
+    {
+        if (current->value > current->next->value)
+            return (0);
+        current = current->next;
+    }
+    return (1);
+}
