@@ -16,6 +16,7 @@
 */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 void			sa(t_push_swap *state)
 {
@@ -28,6 +29,7 @@ void			sa(t_push_swap *state)
     second = _pop(&state->a);
     _push(&state->a, first);
     _push(&state->a, second);
+    
 }
 
 void			sb(t_push_swap *state)
@@ -77,6 +79,11 @@ void	ra(t_push_swap *state)
 
     if (!state || state->a.size < 2)
         return;
+    if (state->a.size == 2)
+    {
+        sa(state);
+        return;
+    }
     first = _pop(&state->a);
     last = stack_at(&state->a, state->a.size - 1);
     if (last)
@@ -92,6 +99,11 @@ void	rb(t_push_swap *state)
 
     if (!state || state->b.size < 2)
         return;
+    if (state->b.size == 2)
+    {
+        sb(state);
+        return;
+    }
     first = _pop(&state->b);
     last = stack_at(&state->b, state->b.size - 1);
     if (last)
@@ -109,14 +121,19 @@ void    rr(t_push_swap *state)
 void    rra(t_push_swap *state)
 {
     t_node	*last;
-    t_node	*new_top;
+    t_node	*before_last;
 
     if (!state || state->a.size < 2)
         return;
+    if (state->a.size == 2)
+    {
+        sa(state);
+        return;
+    }
     last = stack_at(&state->a, state->a.size - 1);
-    new_top = last->prev;
-    if (new_top)
-        new_top->next = NULL;
+    before_last = last->prev;
+    if (before_last)
+        before_last->next = NULL;
     last->prev = NULL;
     last->next = state->a.top;
     if (state->a.top)
@@ -127,14 +144,19 @@ void    rra(t_push_swap *state)
 void    rrb(t_push_swap *state)
 {
     t_node	*last;
-    t_node	*new_top;
+    t_node	*before_last;
 
     if (!state || state->b.size < 2)
         return;
+    if (state->b.size == 2)
+    {
+        sb(state);
+        return;
+    }
     last = stack_at(&state->b, state->b.size - 1);
-    new_top = last->prev;
-    if (new_top)
-        new_top->next = NULL;
+    before_last = last->prev;
+    if (before_last)
+        before_last->next = NULL;
     last->prev = NULL;
     last->next = state->b.top;
     if (state->b.top)

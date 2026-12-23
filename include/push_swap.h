@@ -7,6 +7,8 @@
 
 # include <stddef.h>
 # include <stdlib.h>
+# include <unistd.h>
+
 
 typedef enum e_strategy
 {
@@ -45,14 +47,18 @@ typedef struct s_stack
 	size_t	size;
 }	t_stack;
 
+typedef struct s_operation_node
+{
+    t_operation				operation;
+    struct s_operation_node	*next;
+}	t_operation_node;
+
 typedef struct s_operation_log
 {
-	t_operation	*items;
-	size_t		size;
-	size_t		capacity;
-	size_t		counts[OP_COUNT];
+    t_operation_node	*head;
+    t_operation_node	*tail;
+    size_t				size;
 }	t_operation_log;
-
 typedef struct s_input
 {
 	int			*values;
@@ -78,6 +84,9 @@ typedef enum e_parse_status
 	PARSE_INVALID_INPUT,
 	PARSE_MEMORY_ERROR
 }	t_parse_status;
+
+int print_parse_response(int parse_response);
+t_push_swap construct_state(t_input *input);
 
 t_parse_status	parse_arguments(int argc, char **argv, t_input *input);
 void			input_destroy(t_input *input);

@@ -6,7 +6,7 @@
 /*   By: aait-bih <aait-bih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 01:37:58 by aait-bih          #+#    #+#             */
-/*   Updated: 2026/12/08 01:58:23 by aait-bih         ###   ########.fr       */
+/*   Updated: 2026/12/23 13:41:09 by aait-bih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void    _push(t_stack *stack, t_node *node)
     stack->size++;
 }
 
-int		stack_build(t_stack *stack, const int *values, size_t count)
+int		stack_build(t_stack *stack, const int *numbers, size_t count)
 {
     t_node	*new_node;
 
@@ -73,7 +73,7 @@ int		stack_build(t_stack *stack, const int *values, size_t count)
     stack->size = 0;
     while (count > 0)
     {
-        new_node = create_node(values[count - 1]);
+        new_node = create_node(numbers[count - 1]);
         if (!new_node)
         {
             stack_clear(stack);
