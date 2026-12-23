@@ -3,17 +3,9 @@
 ** operation output, benchmark output, and resource cleanup.
 */
 
-#include "../include/push_swap.h"
-#include <stdio.h>
+#include "push_swap.h"
 // int main(int argc, char **argv)
 
-t_parse_status	parse_arguments(int argc, char **argv, t_input *input)
-{
-    (void)argc;
-    (void)argv;
-    (void)input;
-    return (PARSE_NO_INPUT);
-}
 
 int main(int argc, char **argv)
 {
@@ -23,8 +15,16 @@ int main(int argc, char **argv)
     if (!print_parse_response(parse_arguments(argc, argv, &input)))
         return (0);
     state = construct_state(&input);
-    
-    return (0);
+    if (state.strategy == STRATEGY_SIMPLE)
+    {
+        sort_simple(&state);
+    }else if (state.strategy == STRATEGY_MEDIUM)
+    {
+        sort_medium(&state);
+    }else if (state.strategy == STRATEGY_COMPLEX)
+    {
+        sort_adaptive(&state);
+    }
 }
 
 
@@ -76,3 +76,38 @@ int main(int argc, char **argv)
 //     free(input);
 //     return (0);
 // }
+
+
+
+
+// int i = 0;
+//     printf("strat %u\n", state.strategy);
+//     printf("bench %u\n", state.bench);
+
+//     t_node *node = state.a.top;
+//     while (i < (int)state.a.size)
+//     {
+//         if (node)
+//             printf("Node %d value: %d\n", i, node->value);
+//         else
+//             printf("Node %d is NULL\n", i);
+//         node = node->next;
+//         i++;
+//     }
+//     ra(&state);
+//     ra(&state);
+//     ra(&state);
+//     sa(&state);
+//     printf("-------\n");
+//     node = state.a.top;
+//     i = 0;
+//     while (i < (int)state.a.size)
+//     {
+//         if (node)
+//             printf("Node %d value: %d\n", i, node->value);
+//         else
+//             printf("Node %d is NULL\n", i);
+//         node = node->next;
+//         i++;
+//     }
+//     return (0);

@@ -6,24 +6,12 @@
 /*   By: aait-bih <aait-bih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:11:00 by aait-bih          #+#    #+#             */
-/*   Updated: 2026/12/23 13:49:43 by aait-bih         ###   ########.fr       */
+/*   Updated: 2026/12/23 17:08:10 by aait-bih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-
-int ft_strlen(char *s)
-{
-    int res;
-    res = 0;
-    while (*s)
-    {
-        res++;
-        s++;
-    }
-    return (res);
-}
 
 t_push_swap construct_state(t_input *input)
 {
@@ -36,9 +24,19 @@ t_push_swap construct_state(t_input *input)
     log.tail = NULL;
     log.size = 0;
     state.log = log;
+    state.disorder = compute_disorder(state.a);
+    state.bench = input->bench;
     state.strategy = input->strategy;
-    state.bench = 0;
-    state.disorder = 0;
+    if (state.strategy == STRATEGY_ADAPTIVE)
+    {
+        if (state.disorder < 0.2)
+            state.strategy = STRATEGY_SIMPLE;
+        else if (state.disorder < 0.5)
+            state.strategy = STRATEGY_MEDIUM;
+        else
+            state.strategy = STRATEGY_COMPLEX;
+    }
+    printf("disorder: %f strategy: %d\n",state.disorder, state.strategy);
     return (state);
 }
 

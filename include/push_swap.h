@@ -8,6 +8,7 @@
 # include <stddef.h>
 # include <stdlib.h>
 # include <unistd.h>
+#include <stdio.h>
 
 
 typedef enum e_strategy
@@ -119,6 +120,8 @@ void			rr(t_push_swap *state);
 void			rra(t_push_swap *state);
 void			rrb(t_push_swap *state);
 void			rrr(t_push_swap *state);
+
+double    compute_disorder(t_stack a);
 
 t_strategy		select_strategy(t_strategy requested, double disorder,
 					size_t size);
