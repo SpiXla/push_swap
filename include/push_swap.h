@@ -6,6 +6,9 @@
 # define PUSH_SWAP_H
 
 # include <stddef.h>
+# include <stdlib.h>
+# include <unistd.h>
+
 
 typedef enum e_strategy
 {
@@ -44,14 +47,18 @@ typedef struct s_stack
 	size_t	size;
 }	t_stack;
 
+typedef struct s_operation_node
+{
+    t_operation				operation;
+    struct s_operation_node	*next;
+}	t_operation_node;
+
 typedef struct s_operation_log
 {
-	t_operation	*items;
-	size_t		size;
-	size_t		capacity;
-	size_t		counts[OP_COUNT];
+    t_operation_node	*head;
+    t_operation_node	*tail;
+    size_t				size;
 }	t_operation_log;
-
 typedef struct s_input
 {
 	int			*values;
@@ -78,6 +85,9 @@ typedef enum e_parse_status
 	PARSE_MEMORY_ERROR
 }	t_parse_status;
 
+int print_parse_response(int parse_response);
+t_push_swap construct_state(t_input *input);
+
 t_parse_status	parse_arguments(int argc, char **argv, t_input *input);
 void			input_destroy(t_input *input);
 
@@ -86,6 +96,11 @@ void			stack_clear(t_stack *stack);
 t_node			*stack_at(t_stack *stack, size_t index);
 int				stack_is_sorted(const t_stack *stack);
 
+t_node			*_pop(t_stack *stack);
+t_node			*_peek(t_stack *stack);
+void			 _push(t_stack *stack, t_node *node);
+
+
 double			calculate_disorder(const t_stack *stack);
 
 int				operation_log_push(t_operation_log *log,
@@ -93,6 +108,17 @@ int				operation_log_push(t_operation_log *log,
 void			operation_log_clear(t_operation_log *log);
 int				execute_operation(t_push_swap *state,
 					t_operation operation);
+void			sa(t_push_swap *state);
+void			sb(t_push_swap *state);
+void			ss(t_push_swap *state);
+void			pa(t_push_swap *state);
+void			pb(t_push_swap *state);
+void			ra(t_push_swap *state);
+void			rb(t_push_swap *state);
+void			rr(t_push_swap *state);
+void			rra(t_push_swap *state);
+void			rrb(t_push_swap *state);
+void			rrr(t_push_swap *state);
 
 t_strategy		select_strategy(t_strategy requested, double disorder,
 					size_t size);

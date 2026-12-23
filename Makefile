@@ -11,6 +11,7 @@ OBJ_DIR = obj
 SRCS = \
 	$(SRC_DIR)/main.c \
 	$(SRC_DIR)/parse.c \
+	$(SRC_DIR)/helper.c \
 	$(SRC_DIR)/stack.c \
 	$(SRC_DIR)/disorder.c \
 	$(SRC_DIR)/operations.c \
